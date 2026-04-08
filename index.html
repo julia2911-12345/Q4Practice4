@@ -1,65 +1,131 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Q4 Practice 4</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cute Login</title>
 
-	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 
+    <style>
+        body {
+            height: 100vh;
+            background: linear-gradient(135deg, #ffd6e0, #cde7ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 380px;
+            padding: 30px;
+            border-radius: 20px;
+            background: #ffffff;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        .login-card h2 {
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #444;
+        }
+
+        .form-control {
+            border-radius: 12px;
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+        
+
+        .btn-login {
+            background: #ff8fab;
+            border: none;
+            border-radius: 20px;
+            padding: 10px;
+            width: 100%;
+            color: white;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .btn-login:hover {
+            background: #ff6f91;
+        }
+
+        .btn-cancel {
+            background: transparent;
+            border: 2px solid #ccc;
+            border-radius: 20px;
+            padding: 10px;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        #display {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #ff4d6d;
+        }
+
+        .emoji {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+    </style>
 </head>
+
 <body>
 
-	<form>
-		<label for="uname">Username</label>
-            <br>
-            <input type="text" id="uname" class="form-control" placeholder="Enter here" required>
-            <br>
+    <div class="login-card">
+        <div class="emoji">💖</div>
+        <h2>Welcome Back</h2>
 
-		<label for="pwd">Password</label>
-            <br>
-            <input type="text" id="pwd" class="form-control" placeholder="Enter here" required>
-            <br>
+        <form>
+            <input type="text" id="uname" class="form-control mb-3" placeholder="Username" required>
+            <input type="password" id="p" class="form-control mb-3" placeholder="Password" required>
 
-            <p id='display'></p>
+            <input type="button" id="loginBTN" value="Login" class="btn btn-login" onclick="GetIn()">
+            <input type="reset" value="Cancel" class="btn btn-cancel">
 
-        <input type="button" name="button" id="loginBTN" value="Login" class="btn btn-info rounded-5" onclick="authenticate()">
-        
-		<input type="reset" name="button" id="cancel" value="Cancel" class="btn btn-info rounded-5" >
-			</form>
+            <p id="display"></p>
+        </form>
+    </div>
 
-<script>
-let attempt_counter = 0;
+    <script>
+        let attempt_counter = 0;
 
-	function GetIn() {
-	    let username = document.getElementById("uname").value;
-	    let pwd = document.getElementById("p").value;
-	    let granted = "Welcome " + username + "!";
-	    let denied = "Access denied. Account locked after 3 attempts!";
+        function GetIn(){
+            let username = document.getElementById("uname").value;
+            let pwd = document.getElementById("p").value;
+            let granted = "Welcome " + username + "! 💕";
+            let denied = "Too many attempts 😢 Account locked!";
 
-	    while (attempt_counter < 3) {
-	        if (username === "mrbeast67" && pwd === "12345678") {
-	            alert(granted);
-	            attempt_counter = 0; // reset attempts after successful login
-	            document.getElementById("display").innerHTML = "";
-	            window.location.href = "dashboard.html";
-	            break;
-	        } else {
-	            attempt_counter++;
-	            document.getElementById("display").innerHTML =
-	                "Incorrect username and/or password. Attempt " + attempt_counter + " of 3";
-	            break;
-	        }
-	    }
+            if (attempt_counter < 3) {
+                if (username === "mrbeast67" && pwd === "12345678") {
+                    alert(granted);
+                    attempt_counter = 0;
+                    document.getElementById("display").innerHTML = "";
+                    window.location.href = "dashboard.html";
+                } else {
+                    attempt_counter++;
+                    document.getElementById("display").innerHTML =
+                        "Oops! Try again 💔 (" + attempt_counter + "/3)";
+                }
+            }
 
-	    if (attempt_counter >= 3) {
-	        alert(denied);
-	        document.getElementById("loginBTN").disabled = true;
-	    }
-	}
-
-</script>
+            if (attempt_counter >= 3) {
+                alert(denied);
+                document.getElementById("loginBTN").disabled = true;
+            }
+        }
+    </script>
 
 </body>
 </html>
